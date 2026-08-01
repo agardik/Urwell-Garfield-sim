@@ -4,12 +4,6 @@ Simulation of avalanche multiplication, ion back-drift, and induced signal forma
 in a u-RWELL detector, using a COMSOL-imported electric field map and the
 Garfield++ toolkit.
 
-The simulation tracks a single alpha particle through the detector using
-`TrackHeed`, propagates the resulting primary electrons with
-`AvalancheMicroscopic` (Monte Carlo avalanche multiplication), drifts the
-resulting ions back with `AvalancheMC`, and computes the induced current
-signal on the anode via the Ramo–Shockley weighting field.
-
 ## What it does
 
 1. **Loads a real electric field** from a COMSOL export (`ComponentComsol`)
@@ -22,12 +16,7 @@ signal on the anode via the Ramo–Shockley weighting field.
    "anode" electrode, used later to compute induced signals.
 5. **Sets up a `Sensor`** with periodic boundary conditions in x and y, a
    defined active volume, and a 200 ns time window split into 2000 steps.
-6. **Runs an ionizing alpha track** (5.5 MeV, straight down through the gas
-   gap) via `TrackHeed`, and for every ionization cluster:
-   - Simulates electron avalanche multiplication (`AvalancheMicroscopic`).
-   - Drifts every resulting ion back to the cathode (`AvalancheMC`).
-   - Accumulates total electron/ion counts and drift success/failure counts.
-7. **Produces diagnostic plots**, each in its own `TCanvas`:
+6. **Produces diagnostic plots**, each in its own `TCanvas`:
    - Detector mesh (y–z cross section at x = 0) with overlaid drift lines.
    - Total induced signal on the anode vs. time.
    - Electron-only and ion-only components of the induced signal.
@@ -110,20 +99,6 @@ Console output includes per-material permittivity, the weighting-field sanity
 check, and totals for electrons produced, ions produced, and ions
 successfully vs. unsuccessfully drifted.
 
-## Notes / things to check when adapting this
-
-- The alpha track start point (`tz0 = 0.05` cm), direction, and kinetic
-  energy (5.5 MeV) are hardcoded — adjust `NewTrack(...)` and
-  `SetKineticEnergy(...)` for a different source.
-- The sensor active volume (`SetArea`) and time window
-  (`SetTimeWindow`) are tuned to this particular geometry and gap size —
-  update them if the mesh geometry changes.
-- Periodicity in x and y (`EnablePeriodicityX/Y`) assumes the imported mesh
-  represents a single unit cell — remove these if simulating a full, bounded
-  structure.
-- Region-to-color mapping in the mesh plot (`viewMesh->SetColor(...)`) is
-  specific to this detector's material stack (gas, kapton, DLC, prepreg,
-  conductor) and should be updated to match a different stack-up.
 
 ## License
 
